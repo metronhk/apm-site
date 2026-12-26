@@ -10,34 +10,18 @@ Kept in its own repo so the app's internal docs stay private.
 | `og-image.png` | 1200×630 social-share preview. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is (no Jekyll build). |
 
-## Deploy (one time)
+## Deployment
 
-From inside this folder:
-
-```sh
-git init -b main
-git add .
-git commit -m "Ansh Photo Mosaic — support & privacy page"
-gh repo create apm-site --public --source=. --remote=origin --push
-```
-
-Then enable Pages:
-
-```sh
-gh api -X POST repos/yu-antonio/apm-site/pages -f source.branch=main -f source.path=/ 2>/dev/null \
-  || echo "Enable manually: repo → Settings → Pages → Source: main / root"
-```
-
-(Or in the browser: **repo → Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `/ (root)` → Save**.) First publish takes ~1 minute.
+GitHub Pages serves the root of the `main` branch in `metronhk/apm-site`. Verify the Pages source in Settings → Pages before changing the deployment configuration.
 
 ## URLs for App Store Connect
 
-Once live at `https://yu-antonio.github.io/apm-site/`:
+The live page is [Ansh Photo Mosaic](https://metronhk.github.io/apm-site/).
 
 | App Store Connect field | URL |
 |---|---|
-| **Privacy Policy URL** | `https://yu-antonio.github.io/apm-site/#privacy` |
-| **Support URL** | `https://yu-antonio.github.io/apm-site/#support` |
+| **Privacy Policy URL** | `https://metronhk.github.io/apm-site/#privacy` |
+| **Support URL** | `https://metronhk.github.io/apm-site/#support` |
 
 ## Updating later
-Edit `index.html`, then `git commit -am "update" && git push`. Pages redeploys automatically.
+Review the changes before publishing to `main`. Verify the support and privacy links after GitHub Pages finishes deploying.
